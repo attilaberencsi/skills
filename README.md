@@ -1,12 +1,12 @@
 # skills
 
-Agent skills for Claude Code and Claude Desktop.
+Agent skills for AI assistants, grouped into one folder per platform.
 
-## Skills
+## Contents
 
-| Skill | What it does | Invoke |
-|---|---|---|
-| [solo-build](claude/solo-build/SKILL.md) | Interviews you until a local development task is fully specified, then builds it unattended | `/solo-build <your idea>` |
+- [Install with npx skills](#install-with-npx-skills)
+- [Claude](#claude)
+- [Repository layout](#repository-layout)
 
 ## Install with npx skills
 
@@ -18,21 +18,31 @@ List the skills in this repository:
 npx skills add attilaberencsi/skills --list
 ```
 
+Each platform section below has its own install commands. Add `--copy` if creating symlinks fails on your machine.
+
+## Claude
+
+Skills for Claude Code and Claude Desktop, in [`claude/`](claude/).
+
+| Skill | What it does | Invoke |
+|---|---|---|
+| [solo-build](claude/solo-build/SKILL.md) | Interviews you until a local development task is fully specified, then builds it unattended | `/solo-build <your idea>` |
+
+### Install
+
 Install one skill for Claude Code, for all your projects:
 
 ```powershell
 npx skills add attilaberencsi/skills --skill solo-build -a claude-code -g
 ```
 
-Install all skills into the current project only:
+Install a skill into the current project only:
 
 ```powershell
-npx skills add attilaberencsi/skills --skill '*' -a claude-code
+npx skills add attilaberencsi/skills --skill solo-build -a claude-code
 ```
 
-Add `--copy` if creating symlinks fails on your machine.
-
-## Use in Claude Code
+### Use in Claude Code
 
 After installing, start a new session and type `/solo-build` followed by your idea.
 
@@ -46,7 +56,7 @@ git clone https://github.com/attilaberencsi/skills.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills"; Copy-Item -Recurse .\skills\claude\solo-build "$HOME\.claude\skills\"
 ```
 
-## Use in Claude Desktop
+### Use in Claude Desktop
 
 **Code tab:** it reads the same `~/.claude/skills/` folder, so the installation above is enough.
 
@@ -63,8 +73,8 @@ A plain chat can run the interview and write the brief. The unattended build nee
 ## Repository layout
 
 ```
-claude/
+<platform>/          for example claude/
   <skill-name>/
     SKILL.md
-    references/     optional supporting files
+    references/      optional supporting files
 ```
