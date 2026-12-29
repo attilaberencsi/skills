@@ -1,9 +1,9 @@
 ---
-name: self-sufficient-build
-description: Interviews the user until a local application development task is fully specified, then builds it unattended (for example overnight) without further questions, checking its own work as it goes. Use only when the user explicitly asks for it, by name, as /self-sufficient-build, or by asking for a self-sufficient or overnight build.
+name: solo-build
+description: Interviews the user until a local application development task is fully specified, then builds it unattended (for example overnight) without further questions, checking its own work as it goes. Use only when the user explicitly asks for it, by name, as /solo-build, or by asking for a solo or overnight build.
 ---
 
-# Self-sufficient build
+# Solo build
 
 Turn a short idea into a complete brief while the user is present, then build it while they are away. All questions happen before the build. During the build there is nobody to answer.
 

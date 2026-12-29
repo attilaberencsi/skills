@@ -6,7 +6,7 @@ Agent skills for Claude Code and Claude Desktop.
 
 | Skill | What it does | Invoke |
 |---|---|---|
-| [self-sufficient-build](claude/self-sufficient-build/SKILL.md) | Interviews you until a local development task is fully specified, then builds it unattended | `/self-sufficient-build <your idea>` |
+| [solo-build](claude/solo-build/SKILL.md) | Interviews you until a local development task is fully specified, then builds it unattended | `/solo-build <your idea>` |
 
 ## Install with npx skills
 
@@ -21,7 +21,7 @@ npx skills add attilaberencsi/skills --list
 Install one skill for Claude Code, for all your projects:
 
 ```powershell
-npx skills add attilaberencsi/skills --skill self-sufficient-build -a claude-code -g
+npx skills add attilaberencsi/skills --skill solo-build -a claude-code -g
 ```
 
 Install all skills into the current project only:
@@ -34,7 +34,7 @@ Add `--copy` if creating symlinks fails on your machine.
 
 ## Use in Claude Code
 
-After installing, start a new session and type `/self-sufficient-build` followed by your idea.
+After installing, start a new session and type `/solo-build` followed by your idea.
 
 Without npx, copy the skill folder into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project):
 
@@ -43,7 +43,7 @@ git clone https://github.com/attilaberencsi/skills.git
 ```
 
 ```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills"; Copy-Item -Recurse .\skills\claude\self-sufficient-build "$HOME\.claude\skills\"
+New-Item -ItemType Directory -Force "$HOME\.claude\skills"; Copy-Item -Recurse .\skills\claude\solo-build "$HOME\.claude\skills\"
 ```
 
 ## Use in Claude Desktop
@@ -53,7 +53,7 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills"; Copy-Item -Recurse .
 **Chat and Cowork:** upload the skill as a ZIP. From a clone of this repository:
 
 ```powershell
-Compress-Archive -Path .\claude\self-sufficient-build -DestinationPath .\self-sufficient-build.zip -Force
+Compress-Archive -Path .\claude\solo-build -DestinationPath .\solo-build.zip -Force
 ```
 
 Then open **Customize > Skills** (in newer versions: **Plugins > Add**), upload the ZIP and enable the skill. Menu names change between versions; see [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
