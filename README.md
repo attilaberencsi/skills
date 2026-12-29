@@ -1,94 +1,66 @@
-# skills
+# Agent Skills Collection by Attila Berencsi
 
 Agent skills for AI assistants, grouped into one folder per category.
 
 ## Contents
 
-- [Claude](#claude)
-- [Install with npx skills](#install-with-npx-skills)
+- [Claude skills](#claude-skills)
+- [Install for any agent](#install-for-any-agent)
+- [Install for Claude Code](#install-for-claude-code)
+- [Install for Claude Desktop](#install-for-claude-desktop)
+- [Manual installation](#manual-installation)
 - [Repository layout](#repository-layout)
-- [Use in Claude Code](#use-in-claude-code)
-- [Use in Claude Desktop](#use-in-claude-desktop)
 
-## Claude
-
-Skills in [`claude/`](claude/).
+## Claude skills
 
 | Skill | What it does | Invoke |
 |---|---|---|
-| [solo-build](claude/solo-build/SKILL.md) | Interviews you until a local development task is fully specified, then builds it unattended. The build needs file and command access, so run it in Claude Code; a plain chat can only run the interview and write the brief | `/solo-build <your idea>` |
+| [solo-build](claude/solo-build/SKILL.md) | Interviews you until a local development task is fully specified, then builds it unattended. The build needs file and command access; a plain chat can only run the interview and write the brief | `/solo-build <your idea>` |
 
-## Install with npx skills
+## Install for any agent
 
-Needs [Node.js](https://nodejs.org). The [skills CLI](https://github.com/vercel-labs/skills) installs into the current project by default, or for your user with `-g`. The examples use `solo-build`; replace it with the skill you want.
-
-List the skills in this repository:
+Needs [Node.js](https://nodejs.org). The [skills CLI](https://github.com/vercel-labs/skills) asks which skills and agents to install:
 
 ```
-npx skills add attilaberencsi/skills --list
+npx skills add attilaberencsi/skills
 ```
 
-Install a skill for Claude Code, for all your projects:
+It installs into the current project. Add `-g` to install for all your projects.
+
+## Install for Claude Code
+
+Needs [Node.js](https://nodejs.org). For all your projects:
 
 ```
 npx skills add attilaberencsi/skills --skill solo-build -a claude-code -g
 ```
 
-Install a skill into the current project only:
+Leave out `-g` to install into the current project only.
 
-```
-npx skills add attilaberencsi/skills --skill solo-build -a claude-code
-```
+Then start a new session and type `/solo-build` followed by your idea.
 
-Add `--copy` if creating symlinks fails on your machine.
+## Install for Claude Desktop
+
+**Code tab:** follow [Install for Claude Code](#install-for-claude-code) and keep `-g`.
+
+**Chat and Cowork:** upload the skill as a ZIP.
+
+1. [Download this repository](https://github.com/attilaberencsi/skills/archive/refs/heads/main.zip) and extract it.
+2. Compress the `claude/solo-build` folder into `solo-build.zip`. The ZIP must contain the folder itself, not only its files.
+3. In Claude, open **Customize > Skills** (in newer versions: **Plugins > Add**), upload the ZIP and enable the skill. Menu names change between versions; see [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+## Manual installation
+
+1. [Download this repository](https://github.com/attilaberencsi/skills/archive/refs/heads/main.zip) and extract it.
+2. Pick a skill folder from the [repository layout](#repository-layout) below.
+3. Copy the whole folder into your agent's skills folder. Your agent's documentation says where that is.
 
 ## Repository layout
 
 ```
-<category>/          for example claude/
-  <skill-name>/
+claude/                          category
+  solo-build/                    skill folder: copy this
     SKILL.md
-    references/      optional supporting files
+    references/
+      build-brief-template.md
 ```
-
-## Use in Claude Code
-
-After installing, start a new session and type `/` followed by the skill name, for example `/solo-build`.
-
-Without npx, copy the skill folder into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project). Clone the repository first:
-
-```
-git clone https://github.com/attilaberencsi/skills.git
-```
-
-Then copy, on Windows (PowerShell):
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills"; Copy-Item -Recurse .\skills\claude\solo-build "$HOME\.claude\skills\"
-```
-
-On macOS or Linux:
-
-```bash
-mkdir -p ~/.claude/skills && cp -r skills/claude/solo-build ~/.claude/skills/
-```
-
-## Use in Claude Desktop
-
-**Code tab:** it reads the same `~/.claude/skills/` folder as Claude Code, so an installation for all your projects is enough.
-
-**Chat and Cowork:** upload the skill as a ZIP. Create it from the root of a clone of this repository.
-
-On Windows (PowerShell):
-
-```powershell
-Compress-Archive -Path .\claude\solo-build -DestinationPath .\solo-build.zip -Force
-```
-
-On macOS or Linux:
-
-```bash
-(cd claude && zip -r ../solo-build.zip solo-build)
-```
-
-Then open **Customize > Skills** (in newer versions: **Plugins > Add**), upload the ZIP and enable the skill. Menu names change between versions; see [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).

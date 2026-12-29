@@ -11,16 +11,17 @@ Top-level folders are skill **categories**, not platforms. Each skill lives in `
 In this order:
 
 1. `## Contents`, linking to every other `##` header.
-2. One `##` section per category folder, titled after the folder (`claude/` is `## Claude`). It holds only that category's skills table. Anything specific to one skill goes in its table row.
-3. The generic sections: install with npx, repository layout, `Use in Claude Code`, and `Use in Claude Desktop` last.
+2. One `##` section per category folder, titled `<Folder> skills` (`claude/` is `## Claude skills`). It holds only that category's skills table. Anything specific to one skill goes in its table row.
+3. Four separate installation guides, never mixed with each other: `Install for any agent`, `Install for Claude Code`, `Install for Claude Desktop` and `Manual installation`.
+4. `Repository layout` last. It lists the actual skill folders and files, because `Manual installation` points to it.
 
-Installation and usage instructions are written once, in the generic sections, never per category or per skill.
+`Manual installation` needs no shell commands: download, then copy the skill folder into the agent's skills folder.
 
 Whenever a command depends on the shell or operating system, give both a Windows (PowerShell) and a macOS/Linux (bash) version.
 
 ### npx install commands
 
-Keep them generic: **no `-a` / `--agent` option** for any skill outside `claude/`. The skills CLI asks the user for the target agent itself (it skips the question with `-y` or when an agent runs the command). Only a command for a skill in `claude/` may add `-a claude-code`.
+**No `-a` / `--agent` option**, except in `Install for Claude Code`, which uses `-a claude-code`. The skills CLI asks the user for the target agent itself (it skips the question with `-y` or when an agent runs the command).
 
 ## CLAUDE.md and skills
 
@@ -37,7 +38,8 @@ Sources: [memory](https://code.claude.com/docs/en/memory), [skills](https://code
 Update `README.md` in the same change:
 
 - The skills table in the category's section: name, one-line description, invocation.
-- The generic instructions, if the skill they use as the example changed.
+- The **Repository layout** tree.
+- The installation guides, if the skill they use as the example changed.
 - When a category folder is added, renamed or removed: its `##` section and the **Contents** list.
 
 Then check that the CLI finds every skill:
