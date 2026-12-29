@@ -18,6 +18,20 @@ Installation and usage instructions are written once, in the generic sections, n
 
 Whenever a command depends on the shell or operating system, give both a Windows (PowerShell) and a macOS/Linux (bash) version.
 
+### npx install commands
+
+Keep them generic: **no `-a` / `--agent` option** for any skill outside `claude/`. The skills CLI asks the user for the target agent itself (it skips the question with `-y` or when an agent runs the command). Only a command for a skill in `claude/` may add `-a claude-code`.
+
+## CLAUDE.md and skills
+
+> **IMPORTANT: `CLAUDE.md` and skills can conflict.** Claude Code does not rank one above the other and does not fall back from one to the other. `CLAUDE.md` loads at the start of every session; a skill's description is listed at the start and its body loads when the skill is used. If their instructions contradict each other, **Claude may follow either one**.
+
+- A skill must not rely on overriding a project's `CLAUDE.md`, or contradict this file. When writing or changing a skill, check for both.
+- Claude Code finds skills in `.claude/skills/` (project) and `~/.claude/skills/` (user) whether or not a `CLAUDE.md` exists. It does not read `.agents/skills/`.
+- The "only if there is no `CLAUDE.md`" fallback applies to **`AGENTS.md`**, not to skills: by default Claude Code reads `AGENTS.md` only when no `CLAUDE.md` or `CLAUDE.local.md` is in the working directory or above it.
+
+Sources: [memory](https://code.claude.com/docs/en/memory), [skills](https://code.claude.com/docs/en/skills), [features overview](https://code.claude.com/docs/en/features-overview).
+
 ## After creating, changing, renaming or removing a skill
 
 Update `README.md` in the same change:
